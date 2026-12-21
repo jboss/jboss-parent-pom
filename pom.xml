@@ -203,6 +203,10 @@
       <!-- set this to "error" to require a GPG agent-->
       <gpg.pinEntryMode>loopback</gpg.pinEntryMode>
 
+      <!-- maven-surefire-plugin and maven-failsafe-plugin -->
+      <!-- java.io.tmpdir must be set on the command line of the forked JVM: File.createTempFile and Files.createTempFile read it at JVM startup, so setting it later through systemPropertyVariables has no effect on them -->
+      <argLine>-Djava.io.tmpdir=${project.build.directory}</argLine>
+
     </properties>
 
     <build>
@@ -624,9 +628,6 @@
             <version>${version.surefire}</version>
             <configuration>
               <trimStackTrace>false</trimStackTrace>
-              <systemPropertyVariables>
-                <java.io.tmpdir>${project.build.directory}</java.io.tmpdir>
-              </systemPropertyVariables>
             </configuration>
           </plugin>
           <plugin>
