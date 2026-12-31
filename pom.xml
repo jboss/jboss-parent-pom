@@ -136,7 +136,7 @@
       <!-- ***************** -->
       <!-- Other versions -->
       <!-- ***************** -->
-      <version.checkstyle>14.5.0</version.checkstyle>
+      <version.checkstyle>14.6.0</version.checkstyle>
       <version.surefire>3.7.0</version.surefire>
 
       <!-- ***************** -->
